@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Discord Link Extractor",
+  "version": "1.0.0",
+  "description": "Extract, validate, and open Discord invite links in popup or side panel mode.",
+  "icons": {
+    "16": "public/icon-16.png",
+    "32": "public/icon-32.png",
+    "48": "public/icon-48.png",
+    "128": "public/icon-128.png"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Discord Link Extractor",
+    "default_icon": {
+      "16": "public/icon-16.png",
+      "32": "public/icon-32.png",
+      "48": "public/icon-48.png",
+      "128": "public/icon-128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "src/sidepanel/sidepanel.html"
+  },
+  "background": {
+    "service_worker": "src/background/background.js"
+  },
+  "permissions": ["storage", "sidePanel"],
+  "host_permissions": [
+    "https://discord.com/*",
+    "https://cdn.discordapp.com/*"
+  ],
+  "commands": {
+    "open-side-panel": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+D",
+        "mac": "Command+Shift+D"
+      },
+      "description": "Open Discord Link Extractor in side panel"
+    }
+  }
+}
