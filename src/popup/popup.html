@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Discord Link Extractor</title>
+  <link rel="stylesheet" href="../shared/popup.css" />
+</head>
+<body>
+  <!-- Popup Mode: Compact layout for quick actions -->
+  <div class="container" id="appContainer">
+    <div class="header">
+      <h1>Discord Link Extractor</h1>
+      <p class="subtitle">Paste any text to extract Discord invite links</p>
+      <button id="openSidePanelBtn" class="mode-switch-btn" title="Open in Side Panel">
+        ⇄ Side Panel
+      </button>
+    </div>
+
+    <textarea
+      id="inviteInput"
+      placeholder="Paste any text containing Discord links (discord.gg/... or discord.com/invite/...)&#10;&#10;Links will be automatically extracted and displayed below."
+    ></textarea>
+
+    <div class="controls">
+      <button id="sortBtn">Refresh & Sort</button>
+      <button id="openBtn" hidden>Open All</button>
+      <button id="toggleBtn" class="toggle-btn" title="Expand/Minimize">
+        <span id="toggleIcon">▼</span>
+      </button>
+    </div>
+
+    <div id="listContainer" class="list-container">
+      <ul id="inviteList"></ul>
+    </div>
+  </div>
+
+  <!-- Load shared app core first -->
+  <script src="../shared/app-core.js"></script>
+  <!-- Then load popup-specific bootstrap -->
+  <script src="popup.js"></script>
+</body>
+</html>
