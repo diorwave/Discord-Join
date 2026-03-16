@@ -1,0 +1,35 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temporary files
+*.tmp
+*.temp
+
+# Build artifacts (if any)
+dist/
+build/
+
+# Node modules (if using npm in future)
+node_modules/
+
+# Chrome extension packaging
+*.crx
+*.pem
+*.zip
+
+# Environment files
+.env
+.env.local
