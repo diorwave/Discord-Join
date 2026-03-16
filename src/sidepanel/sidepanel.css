@@ -1,0 +1,214 @@
+/**
+ * Side Panel Mode Specific Styles
+ * Extends popup.css with side-panel-specific layout and spacing
+ * Includes responsive design for various screen sizes
+ */
+
+/* Side panel container adjustments */
+.sidepanel-container {
+  min-height: 100vh;
+  padding: clamp(16px, 4vw, 24px);
+  max-width: 100%;
+}
+
+/* More spacious header in side panel */
+.sidepanel-mode .header {
+  padding-bottom: clamp(12px, 3vw, 16px);
+  margin-bottom: clamp(16px, 4vw, 20px);
+}
+
+.sidepanel-mode h1 {
+  font-size: clamp(20px, 5vw, 28px);
+  padding-right: 0;
+}
+
+.sidepanel-mode .subtitle {
+  font-size: clamp(12px, 3vw, 14px);
+}
+
+/* Mode info badge */
+.mode-info {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  border: 2px solid #475569;
+  border-radius: clamp(8px, 2vw, 12px);
+  padding: clamp(12px, 3vw, 16px);
+  margin-bottom: clamp(16px, 4vw, 20px);
+}
+
+.mode-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+  color: white;
+  padding: clamp(4px, 1vw, 6px) clamp(8px, 2vw, 12px);
+  border-radius: clamp(6px, 1.5vw, 8px);
+  font-size: clamp(11px, 2.5vw, 12px);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.mode-description {
+  margin: 8px 0 0 0;
+  font-size: clamp(12px, 3vw, 13px);
+  color: #94a3b8;
+  line-height: 1.5;
+}
+
+/* Larger textarea in side panel */
+.sidepanel-mode textarea {
+  min-height: clamp(140px, 25vh, 180px);
+  font-size: clamp(13px, 3vw, 14px);
+}
+
+/* More spacious controls */
+.sidepanel-mode .controls {
+  gap: clamp(8px, 2vw, 12px);
+}
+
+.sidepanel-mode button {
+  font-size: clamp(13px, 3vw, 15px);
+}
+
+/* Larger list items in side panel */
+.sidepanel-mode .invite-item {
+  padding: clamp(12px, 3vw, 16px);
+  gap: clamp(12px, 3vw, 16px);
+}
+
+.sidepanel-mode .invite-icon {
+  width: clamp(48px, 10vw, 56px);
+  height: clamp(48px, 10vw, 56px);
+  border-radius: clamp(10px, 2.5vw, 14px);
+}
+
+.sidepanel-mode .invite-name {
+  font-size: clamp(14px, 3.5vw, 16px);
+  margin-bottom: clamp(4px, 1vw, 6px);
+}
+
+.sidepanel-mode .invite-url {
+  font-size: clamp(12px, 3vw, 13px);
+}
+
+/* Side panel footer */
+.sidepanel-footer {
+  margin-top: clamp(20px, 5vw, 24px);
+  padding-top: clamp(16px, 4vw, 20px);
+  border-top: 2px solid #1e293b;
+}
+
+.tip {
+  margin: 0;
+  font-size: clamp(11px, 2.5vw, 12px);
+  color: #64748b;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* Scrollbar styling for side panel */
+.sidepanel-mode #inviteList {
+  max-height: clamp(400px, 60vh, 600px);
+}
+
+.sidepanel-mode #inviteList::-webkit-scrollbar {
+  width: clamp(8px, 2vw, 10px);
+}
+
+/* Better spacing for list container */
+.sidepanel-mode .list-container {
+  max-height: clamp(500px, 70vh, 700px);
+}
+
+/* Adjust delete button size */
+.sidepanel-mode .delete-btn {
+  width: 20px !important;
+  height: 20px;
+  font-size: clamp(18px, 4vw, 20px);
+  display: flex;
+  border-radius: 500px;
+  line-height: clamp(28px, 6vw, 32px);
+  justify-content: center;
+  align-items: center;
+}
+
+/* Empty state styling */
+.sidepanel-mode .empty-state {
+  padding: clamp(40px, 10vw, 60px) clamp(16px, 4vw, 20px);
+  font-size: clamp(13px, 3vw, 15px);
+}
+
+/* Responsive breakpoints for side panel */
+
+/* Small side panels (narrow windows) */
+@media (max-width: 400px) {
+  .sidepanel-container {
+    padding: 12px;
+  }
+
+  .mode-info {
+    padding: 10px;
+  }
+
+  .sidepanel-mode .controls {
+    flex-direction: column;
+  }
+
+  .sidepanel-mode button {
+    width: 100%;
+  }
+
+  .sidepanel-mode .toggle-btn {
+    width: 100%;
+  }
+}
+
+/* Medium side panels */
+@media (min-width: 401px) and (max-width: 600px) {
+  .sidepanel-container {
+    padding: 18px;
+  }
+}
+
+/* Large side panels (wide screens) */
+@media (min-width: 601px) {
+  .sidepanel-container {
+    padding: 24px;
+  }
+
+  .sidepanel-mode #inviteList {
+    max-height: 700px;
+  }
+}
+
+/* Landscape orientation adjustments */
+@media (orientation: landscape) and (max-height: 600px) {
+  .sidepanel-mode textarea {
+    min-height: 100px;
+  }
+
+  .sidepanel-mode #inviteList {
+    max-height: 300px;
+  }
+
+  .sidepanel-mode .list-container {
+    max-height: 350px;
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2),
+(min-resolution: 192dpi) {
+  .sidepanel-mode .invite-icon {
+    image-rendering: -webkit-optimize-contrast;
+  }
+}
+
+::-webkit-scrollbar {
+  background-color: rgba(240, 248, 255, 0);
+  width: 5px;
+  border-radius: 500px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #94a3b8;
+  border-radius: 500px;
+}

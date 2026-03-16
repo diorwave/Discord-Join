@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Discord Link Extractor - Side Panel</title>
+  <link rel="stylesheet" href="../shared/popup.css" />
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <!-- Side Panel Mode: Persistent, spacious layout for multi-step workflows -->
+  <div class="container sidepanel-container" id="appContainer">
+    <div class="header">
+      <h1>Discord Link Extractor</h1>
+      <p class="subtitle">Side Panel Mode - Persistent workspace</p>
+    </div>
+
+    <textarea
+      id="inviteInput"
+      placeholder="Paste any text containing Discord links (discord.gg/... or discord.com/invite/...)&#10;&#10;Links will be automatically extracted and displayed below.&#10;&#10;This side panel stays open while you browse other tabs."
+    ></textarea>
+
+    <div class="controls">
+      <button id="sortBtn">Refresh & Sort</button>
+      <button id="openBtn" hidden>Open All</button>
+    </div>
+
+    <div id="listContainer" class="list-container">
+      <ul id="inviteList"></ul>
+    </div>
+
+    <div class="sidepanel-footer">
+      <p class="tip">💡 Tip: Use Ctrl+Shift+D (Cmd+Shift+D on Mac) to toggle this panel</p>
+    </div>
+  </div>
+
+  <!-- Load shared app core first -->
+  <script src="../shared/app-core.js"></script>
+  <!-- Then load sidepanel-specific bootstrap -->
+  <script src="sidepanel.js"></script>
+</body>
+</html>
